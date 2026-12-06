@@ -22,9 +22,9 @@ import (
 	"golang.org/x/exp/slog"
 )
 
-//	@title			SM Swagger API
+//	@title			SB API
 //	@version		1.0
-//	@description	Swagger API for Business X.
+//	@description	API for Business X.
 //	@termsOfService	http://swagger.io/terms/
 
 //	@BasePath	/v1
@@ -65,12 +65,12 @@ func main() {
 	slog.Info("Configure cors")
 
 	c := cors.New(cors.Options{
-    AllowedOrigins: []string{"http://localhost:*","http://127.0.0.1:*", "http://sb.odainfo.com"},
-		AllowedHeaders: []string{"Authorization", "Content-Type"},
-    AllowCredentials: true,
-		AllowedMethods: []string{"HEAD", "POST", "GET", "PATCH", "DELETE"},
-    // Enable Debugging for testing, consider disabling in production
-    Debug: false,
+		AllowedOrigins:   []string{"http://localhost:*", "http://127.0.0.1:*", "http://sb.odainfo.com"},
+		AllowedHeaders:   []string{"Authorization", "Content-Type"},
+		AllowCredentials: true,
+		AllowedMethods:   []string{"HEAD", "POST", "GET", "PATCH", "DELETE"},
+		// Enable Debugging for testing, consider disabling in production
+		Debug: false,
 	})
 
 	// apply the CORS middleware to the router
