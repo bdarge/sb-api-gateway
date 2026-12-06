@@ -22,10 +22,10 @@ proto:
 	--go-grpc_opt=module=github.com/bdarge/api-gateway
 
 doc: ## create api doc
-	cd cmd; swag init --parseDependency cd -
+	swag init --parseDependencyLevel 3  --parseInternal -g main.go -d cmd -o cmd/docs
 
 server:
 	go run cmd/main.go
 
 build:
-	@$(MAKE) -f $(THIS_FILE) proto; docker build -f Dockerfile.grpc -t api-gateway --target dev . --no-cache
+	@$(MAKE) -f $(THIS_FILE) proto; podman build -f Dockerfile.grpc -t api-gateway --target dev . --no-cache
