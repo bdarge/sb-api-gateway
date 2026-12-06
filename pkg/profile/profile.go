@@ -18,12 +18,13 @@ import (
 )
 
 // GetUser
-// @Summary Get User
-// @ID get_user
-// @Success 200 {object} models.User
-// @Router /user/{id} [Get]
-// @Failure 500 {object} ErrorResponse
-// @Security Bearer
+//
+//	@Summary	Get User
+//	@ID			get_user
+//	@Success	200	{object}	models.User
+//	@Router		/user/{id} [Get]
+//	@Failure	500	{object}	ErrorResponse
+//	@Security	Bearer
 func GetUser(ctx *gin.Context, c ProfileServiceClient) {
 	id, _ := strconv.ParseInt(ctx.Param("id"), 10, 32)
 
@@ -69,13 +70,14 @@ func GetUser(ctx *gin.Context, c ProfileServiceClient) {
 }
 
 // UpdateUser
-// @Summary Update a user
-// @ID update_user
-// @Param user body models.UpdateUser true "Update user"
-// @Success 200 {object} models.User
-// @Router /user/{id} [Patch]
-// @Failure 500 {object} ErrorResponse
-// @Security Bearer
+//
+//	@Summary	Update a user
+//	@ID			update_user
+//	@Param		user	body		models.UpdateUser	true	"Update user"
+//	@Success	200		{object}	models.User
+//	@Router		/user/{id} [Patch]
+//	@Failure	500	{object}	ErrorResponse
+//	@Security	Bearer
 func UpdateUser(ctx *gin.Context, c ProfileServiceClient) {
 	log.Printf("** update user %v", ctx.Request.FormValue("id"))
 	id, _ := strconv.ParseInt(ctx.Param("id"), 10, 32)
@@ -162,12 +164,13 @@ func UpdateUser(ctx *gin.Context, c ProfileServiceClient) {
 }
 
 // GetBusiness
-// @Summary Get Business
-// @ID get_business
-// @Success 200 {object} models.Business
-// @Router /business/{id} [Get]
-// @Failure 500 {object} ErrorResponse
-// @Security Bearer
+//
+//	@Summary	Get Business
+//	@ID			get_business
+//	@Success	200	{object}	models.Business
+//	@Router		/business/{id} [Get]
+//	@Failure	500	{object}	ErrorResponse
+//	@Security	Bearer
 func GetBusiness(ctx *gin.Context, c ProfileServiceClient) {
 	id, _ := strconv.ParseInt(ctx.Param("id"), 10, 32)
 
@@ -213,12 +216,13 @@ func GetBusiness(ctx *gin.Context, c ProfileServiceClient) {
 }
 
 // UpdateBusiness
-// @Summary Update business
-// @ID update_business
-// @Success 200 {object} models.Business
-// @Router /business/{id} [Patch]
-// @Failure 500 {object} ErrorResponse
-// @Security Bearer
+//
+//	@Summary	Update business
+//	@ID			update_business
+//	@Success	200	{object}	models.Business
+//	@Router		/business/{id} [Patch]
+//	@Failure	500	{object}	ErrorResponse
+//	@Security	Bearer
 func UpdateBusiness(ctx *gin.Context, c ProfileServiceClient) {
 	log.Printf("** update business %v", ctx.Request.FormValue("id"))
 	id, _ := strconv.ParseInt(ctx.Param("id"), 10, 32)

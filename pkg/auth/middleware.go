@@ -2,12 +2,13 @@ package auth
 
 import (
 	"context"
-	auth "github.com/bdarge/api-gateway/out/auth"
-	"github.com/gin-gonic/gin"
-	"golang.org/x/exp/slog"
 	"net/http"
 	"os"
 	"strings"
+
+	auth "github.com/bdarge/api-gateway/out/auth"
+	"github.com/gin-gonic/gin"
+	"golang.org/x/exp/slog"
 )
 
 // Middleware struct to manage service client

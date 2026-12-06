@@ -15,9 +15,7 @@ import (
 type Account struct {
 	Email    string `json:"email" binding:"required,email"`
 	Password string `json:"password" binding:"required"`
-} // @name Account
-
-
+} //	@name	Account
 
 // LogValue redact sensitive values
 func (a Account) LogValue() slog.Value {
@@ -28,13 +26,13 @@ func (a Account) LogValue() slog.Value {
 	return d
 }
 
-
 // Register godoc
-// @Summary Register a user
-// @ID register
-// @Param register body Account true "Add account details"
-// @Success 200 {object} Account
-// @Router /auth/register [post]
+//
+//	@Summary	Register a user
+//	@ID			register
+//	@Param		register	body		Account	true	"Add account details"
+//	@Success	200			{object}	Account
+//	@Router		/auth/register [post]
 func Register(ctx *gin.Context, c auth.AuthServiceClient) {
 	body := Account{}
 
@@ -66,13 +64,13 @@ func Register(ctx *gin.Context, c auth.AuthServiceClient) {
 	ctx.JSON(int(res.Status), &res)
 }
 
-
 // Login godoc
-// @Summary Authenticate a user
-// @ID login
-// @Param login body models.Login true "Add login credentials"
-// @Success 200 {object} models.LoginResponse
-// @Router /auth/login [post]
+//
+//	@Summary	Authenticate a user
+//	@ID			login
+//	@Param		login	body		models.Login	true	"Add login credentials"
+//	@Success	200		{object}	models.LoginResponse
+//	@Router		/auth/login [post]
 func Login(ctx *gin.Context, authClient auth.AuthServiceClient, config *config.Config) {
 	account := Account{}
 	slog.Info("Start authenticating with email and password")
@@ -116,18 +114,19 @@ func Login(ctx *gin.Context, authClient auth.AuthServiceClient, config *config.C
 }
 
 // RefreshToken godoc
-// @Summary Authenticate a user
-// @ID refresh_token
-// @Success 200 {object} models.LoginResponse
-// @Router /auth/refresh-token [post]
+//
+//	@Summary	Authenticate a user
+//	@ID			refresh_token
+//	@Success	200	{object}	models.LoginResponse
+//	@Router		/auth/refresh-token [post]
 func RefreshToken(ctx *gin.Context, c auth.AuthServiceClient) {
 	token, err := ctx.Cookie("token")
 
 	if err != nil {
 		slog.Error("Cookie not found", "error", err)
 		ctx.AbortWithStatusJSON(403, models.ErrorResponse{
-					Error:   "ACTIONERR-3",
-					Message: "Not authorized"})
+			Error:   "ACTIONERR-3",
+			Message: "Not authorized"})
 		return
 	}
 	res, err := c.RefreshToken(context.Background(), &auth.RefreshTokenRequest{
@@ -137,8 +136,8 @@ func RefreshToken(ctx *gin.Context, c auth.AuthServiceClient) {
 	if err != nil {
 		slog.Error("Failed to refresh token", "error", err)
 		ctx.AbortWithStatusJSON(403, models.ErrorResponse{
-					Error:   "ACTIONERR-3",
-					Message: "Not authorized"})
+			Error:   "ACTIONERR-3",
+			Message: "Not authorized"})
 		return
 	}
 

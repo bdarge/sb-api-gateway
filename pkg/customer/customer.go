@@ -18,14 +18,15 @@ import (
 )
 
 // CreateCustomer create a customer
-// @Summary Create a customer
-// @ID create_customer
-// @Param customer body models.Customer true "Add customer"
-// @Success 201 {object} models.CreateResponse
-// @Router /customer [post]
-// @Failure 400 {object} ErrorResponse
-// @Failure 500 {object} ErrorResponse
-// @Security Bearer
+//
+//	@Summary	Create a customer
+//	@ID			create_customer
+//	@Param		customer	body		models.Customer	true	"Add customer"
+//	@Success	201			{object}	models.CreateResponse
+//	@Router		/customer [post]
+//	@Failure	400	{object}	ErrorResponse
+//	@Failure	500	{object}	ErrorResponse
+//	@Security	Bearer
 func CreateCustomer(ctx *gin.Context, client CustomerServiceClient) {
 	customer := models.Customer{}
 
@@ -65,12 +66,13 @@ func CreateCustomer(ctx *gin.Context, client CustomerServiceClient) {
 }
 
 // GetCustomer godoc
-// @Summary Get customer
-// @ID get_customer
-// @Success 200 {object} models.Customer
-// @Router /customer/{id} [Get]
-// @Failure 500 {object} ErrorResponse
-// @Security Bearer
+//
+//	@Summary	Get customer
+//	@ID			get_customer
+//	@Success	200	{object}	models.Customer
+//	@Router		/customer/{id} [Get]
+//	@Failure	500	{object}	ErrorResponse
+//	@Security	Bearer
 func GetCustomer(ctx *gin.Context, client CustomerServiceClient) {
 	id, _ := strconv.ParseInt(ctx.Param("id"), 10, 32)
 
@@ -91,14 +93,15 @@ func GetCustomer(ctx *gin.Context, client CustomerServiceClient) {
 }
 
 // GetCustomers godoc
-// @Summary Get customers
-// @ID get_customers
-// @Param page query int false "Page"
-// @Param limit query int false "Limit (max 100)"
-// @Success 200 {object} models.Customers
-// @Router /customer [Get]
-// @Failure 500 {object} ErrorResponse
-// @Security Bearer
+//
+//	@Summary	Get customers
+//	@ID			get_customers
+//	@Param		page	query		int	false	"Page"
+//	@Param		limit	query		int	false	"Limit (max 100)"
+//	@Success	200		{object}	models.Customers
+//	@Router		/customer [Get]
+//	@Failure	500	{object}	ErrorResponse
+//	@Security	Bearer
 func GetCustomers(ctx *gin.Context, client CustomerServiceClient) {
 	log.Printf("request uri %s", ctx.Request.RequestURI)
 
@@ -191,13 +194,14 @@ func GetCustomers(ctx *gin.Context, client CustomerServiceClient) {
 }
 
 // UpdateCustomer godoc
-// @Summary Update a customer
-// @ID update_customer
-// @Param customer body models.UpdateCustomer true "Update customer"
-// @Success 200 {object} models.Customer
-// @Router /customer/{id} [Patch]
-// @Failure 500 {object} ErrorResponse
-// @Security Bearer
+//
+//	@Summary	Update a customer
+//	@ID			update_customer
+//	@Param		customer	body		models.UpdateCustomer	true	"Update customer"
+//	@Success	200			{object}	models.Customer
+//	@Router		/customer/{id} [Patch]
+//	@Failure	500	{object}	ErrorResponse
+//	@Security	Bearer
 func UpdateCustomer(ctx *gin.Context, c CustomerServiceClient) {
 	id, _ := strconv.ParseInt(ctx.Param("id"), 10, 32)
 	u := models.UpdateCustomer{}
@@ -284,12 +288,13 @@ func UpdateCustomer(ctx *gin.Context, c CustomerServiceClient) {
 }
 
 // DeleteCustomer godoc
-// @Summary Delete a customer
-// @ID delete_customer
-// @Success 200
-// @Router /Customer/{id} [Delete]
-// @Failure 500 {object} ErrorResponse
-// @Security Bearer
+//
+//	@Summary	Delete a customer
+//	@ID			delete_customer
+//	@Success	200
+//	@Router		/Customer/{id} [Delete]
+//	@Failure	500	{object}	ErrorResponse
+//	@Security	Bearer
 func DeleteCustomer(ctx *gin.Context, c CustomerServiceClient) {
 	id, _ := strconv.ParseInt(ctx.Param("id"), 10, 32)
 

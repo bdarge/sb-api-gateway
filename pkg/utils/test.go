@@ -3,11 +3,12 @@ package utils
 import (
 	"bytes"
 	"encoding/json"
-	"github.com/gin-gonic/gin"
 	"io"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+
+	"github.com/gin-gonic/gin"
 )
 
 func GetTestGinContext(w *httptest.ResponseRecorder) *gin.Context {

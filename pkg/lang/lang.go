@@ -12,12 +12,12 @@ import (
 	"google.golang.org/protobuf/encoding/protojson"
 )
 
-
 // GetLang godoc
-// @Summary Get list of supported languages
-// @ID lang
-// @Success 200 {object} models.Langs
-// @Router /lang [get]
+//
+//	@Summary	Get list of supported languages
+//	@ID			lang
+//	@Success	200	{object}	models.Langs
+//	@Router		/lang [get]
 func GetLang(ctx *gin.Context, client lang.LangServiceClient) {
 	slog.Info("request", "uri", ctx.Request.RequestURI)
 

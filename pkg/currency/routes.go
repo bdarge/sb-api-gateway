@@ -25,4 +25,3 @@ func RegisterRoutes(router *gin.RouterGroup, c *config.Config, authSvc *auth.Ser
 func (svc *ServiceClient) Convert(ctx *gin.Context) {
 	Convert(ctx, svc.Client)
 }
-

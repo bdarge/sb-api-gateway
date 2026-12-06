@@ -18,16 +18,16 @@ import (
 	"google.golang.org/protobuf/encoding/protojson"
 )
 
-
 // CreateTransaction create a transaction
-// @Summary Create a transaction, an order or a quote
-// @ID create_transaction
-// @Param transaction body models.NewTransaction true "Add transaction"
-// @Success 201 {object} models.CreateResponse
-// @Router /transaction [post]
-// @Failure 400 {object} ErrorResponse
-// @Failure 500 {object} ErrorResponse
-// @Security Bearer
+//
+//	@Summary	Create a transaction, an order or a quote
+//	@ID			create_transaction
+//	@Param		transaction	body		models.NewTransaction	true	"Add transaction"
+//	@Success	201			{object}	models.CreateResponse
+//	@Router		/transaction [post]
+//	@Failure	400	{object}	ErrorResponse
+//	@Failure	500	{object}	ErrorResponse
+//	@Security	Bearer
 func CreateTransaction(ctx *gin.Context, c transaction.TransactionServiceClient) {
 	t := models.NewTransaction{}
 
@@ -103,12 +103,13 @@ func CreateTransaction(ctx *gin.Context, c transaction.TransactionServiceClient)
 }
 
 // GetTransaction get a transaction
-// @Summary Get transaction
-// @ID get_transaction
-// @Success 200 {object} models.Transaction
-// @Router /transaction/{id} [Get]
-// @Failure 500 {object} ErrorResponse
-// @Security Bearer
+//
+//	@Summary	Get transaction
+//	@ID			get_transaction
+//	@Success	200	{object}	models.Transaction
+//	@Router		/transaction/{id} [Get]
+//	@Failure	500	{object}	ErrorResponse
+//	@Security	Bearer
 func GetTransaction(ctx *gin.Context, c transaction.TransactionServiceClient) {
 	id, _ := strconv.ParseInt(ctx.Param("id"), 10, 32)
 
@@ -155,14 +156,15 @@ func GetTransaction(ctx *gin.Context, c transaction.TransactionServiceClient) {
 }
 
 // GetTransactions return transactions
-// @Summary Get transactions
-// @ID get_transactions
-// @Param page query int false "Page"
-// @Param limit query int false "Limit (max 100)"
-// @Param requestType query string false "pass nothing, 'order' or 'quote'"
-// @Success 200 {object} models.Transactions
-// @Router /transaction [Get]
-// @Security Bearer
+//
+//	@Summary	Get transactions
+//	@ID			get_transactions
+//	@Param		page		query		int		false	"Page"
+//	@Param		limit		query		int		false	"Limit (max 100)"
+//	@Param		requestType	query		string	false	"pass nothing, 'order' or 'quote'"
+//	@Success	200			{object}	models.Transactions
+//	@Router		/transaction [Get]
+//	@Security	Bearer
 func GetTransactions(ctx *gin.Context, c transaction.TransactionServiceClient) {
 	slog.Info("request", "url", ctx.Request.RequestURI)
 	var request = &models.TransactionsRequest{}
@@ -219,7 +221,7 @@ func GetTransactions(ctx *gin.Context, c transaction.TransactionServiceClient) {
 			models.ErrorResponse{
 				Error:   "ACTIONERR-2",
 				Message: res.Error})
-				return
+		return
 	}
 	if err != nil {
 		slog.Error("Failed to get transactions", "error", err)
@@ -230,7 +232,7 @@ func GetTransactions(ctx *gin.Context, c transaction.TransactionServiceClient) {
 				"message": "An error happened, please check later."})
 		return
 	}
-	
+
 	message, err := protojson.Marshal(res)
 	if err != nil {
 		slog.Error("Failed to cast type to bytes", "error", err)
@@ -257,13 +259,14 @@ func GetTransactions(ctx *gin.Context, c transaction.TransactionServiceClient) {
 }
 
 // UpdateTransaction updates a transaction
-// @Summary Update a transaction
-// @ID update_transaction
-// @Param transaction body models.UpdateTransaction true "Update transaction"
-// @Success 200 {object} models.Transaction
-// @Router /transaction/{id} [Patch]
-// @Failure 500 {object} ErrorResponse
-// @Security Bearer
+//
+//	@Summary	Update a transaction
+//	@ID			update_transaction
+//	@Param		transaction	body		models.UpdateTransaction	true	"Update transaction"
+//	@Success	200			{object}	models.Transaction
+//	@Router		/transaction/{id} [Patch]
+//	@Failure	500	{object}	ErrorResponse
+//	@Security	Bearer
 func UpdateTransaction(ctx *gin.Context, c transaction.TransactionServiceClient) {
 	id, _ := strconv.ParseInt(ctx.Param("id"), 10, 32)
 
@@ -345,12 +348,13 @@ func UpdateTransaction(ctx *gin.Context, c transaction.TransactionServiceClient)
 }
 
 // DeleteTransaction delete
-// @Summary Delete a transaction
-// @ID delete_transaction
-// @Success 200
-// @Router /transaction/{id} [Delete]
-// @Failure 500 {object} ErrorResponse
-// @Security Bearer
+//
+//	@Summary	Delete a transaction
+//	@ID			delete_transaction
+//	@Success	200
+//	@Router		/transaction/{id} [Delete]
+//	@Failure	500	{object}	ErrorResponse
+//	@Security	Bearer
 func DeleteTransaction(ctx *gin.Context, c transaction.TransactionServiceClient) {
 	id, _ := strconv.ParseInt(ctx.Param("id"), 10, 32)
 

@@ -32,16 +32,16 @@ func Convert(ctx *gin.Context, client currency.CurrencyClient) {
 	}
 
 	res, err := client.Convert(context.Background(), &currency.CurrencyRequest{
-		Base:  c.Base,
+		Base:   c.Base,
 		Symbol: c.Symbol,
 	})
 
 	if err != nil {
 		log.Printf("Error: %v", err)
 		ctx.AbortWithStatusJSON(http.StatusInternalServerError,
-				models.ErrorResponse{
-					Error:   "ACTIONERR-1",
-					Message: "An error happened, please check later."})
+			models.ErrorResponse{
+				Error:   "ACTIONERR-1",
+				Message: "An error happened, please check later."})
 		return
 	}
 

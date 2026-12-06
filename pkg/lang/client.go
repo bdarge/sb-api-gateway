@@ -3,8 +3,8 @@ package lang
 import (
 	"log"
 
-	"github.com/bdarge/api-gateway/pkg/config"
 	"github.com/bdarge/api-gateway/out/lang"
+	"github.com/bdarge/api-gateway/pkg/config"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 )

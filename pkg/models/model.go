@@ -25,12 +25,11 @@ type LoginResponse struct {
 	Token string
 }
 
-
 // Login Model
 type Login struct {
 	Email    string `json:"email"`
 	Password string `json:"password"`
-} // @name Login
+} //	@name	Login
 
 // TransactionItem Model
 type TransactionItem struct {
@@ -40,7 +39,7 @@ type TransactionItem struct {
 	Unit          string      `json:"unit"`
 	UnitPrice     json.Number `json:"unitPrice"`
 	TransactionID uint32      `json:"transactionId"`
-} // @name TransactionItem
+} //	@name	TransactionItem
 
 // NewTransaction Model
 type NewTransaction struct {
@@ -52,7 +51,7 @@ type NewTransaction struct {
 	CreatedBy    uint32            `json:"createdBy" binding:"required"`
 	RequestType  string            `json:"requestType" binding:"required,oneof=order quote"`
 	Items        []TransactionItem `json:"items"`
-} // @name Transaction
+} //	@name	Transaction
 
 // UpdateTransaction Model swagger:parameters update_transaction
 type UpdateTransaction struct {
@@ -75,7 +74,7 @@ type Transaction struct {
 	RequestType  string            `json:"requestType" binding:"required,oneof=order quote"`
 	Customer     Customer          `json:"customer" binding:"not_required"`
 	Items        []TransactionItem `json:"items"`
-} // @name Transaction
+} //	@name	Transaction
 
 // ErrorMsg Model
 type ErrorMsg struct {
@@ -133,7 +132,7 @@ type Transactions struct {
 	Page  int32         `json:"page"  format:"int32"`
 	Limit int32         `json:"limit" format:"int32"`
 	Data  []Transaction `json:"data"`
-} // @name Transactions
+} //	@name	Transactions
 
 // TransactionItems Model
 type TransactionItems struct {
@@ -141,7 +140,7 @@ type TransactionItems struct {
 	Page  int32             `json:"page"  format:"int32"`
 	Limit int32             `json:"limit" format:"int32"`
 	Data  []TransactionItem `json:"data"`
-} // @name TransactionItems
+} //	@name	TransactionItems
 
 // CustomersRequest Model swagger:parameters get_customers
 type CustomersRequest struct {
@@ -165,18 +164,18 @@ type Customers struct {
 	Page  int32      `json:"page"  format:"int32"`
 	Limit int32      `json:"limit" format:"int32"`
 	Data  []Customer `json:"data"`
-} // @name Customers
+} //	@name	Customers
 
 // ErrorResponse Model
 type ErrorResponse struct {
 	Error   string `json:"error"`
 	Message string `json:"message"`
-} // @name ErrorResponse
+} //	@name	ErrorResponse
 
 // ErrorResponse400 Model
 type ErrorResponse400 struct {
 	Errors []ErrorMsg `json:"errors"`
-} // @name ErrorResponse400
+} //	@name	ErrorResponse400
 
 // Customer Model
 type Customer struct {
@@ -278,26 +277,25 @@ type UpdateBusiness struct {
 
 // Currency Model
 type Currency struct {
-	Base 		string   `json:"base"`
-	Symbol  string   `json:"symbol"`
+	Base   string `json:"base"`
+	Symbol string `json:"symbol"`
 }
 
 // CurrencyResponse Model
 type CurrencyResponse struct {
-	To 		   string   	 `json:"to"`
-	Base     string      `json:"base"`
-	Value    string      `json:"value"`
+	To    string `json:"to"`
+	Base  string `json:"base"`
+	Value string `json:"value"`
 }
 
 // Lang Model
 type Lang struct {
-	ID 		   		uint32   	  `json:"id"`
-	Language    string      `json:"language"`
-	Currency    string      `json:"currency"`
-} // @name Lang
-
+	ID       uint32 `json:"id"`
+	Language string `json:"language"`
+	Currency string `json:"currency"`
+} //	@name	Lang
 
 // Langs Model
 type Langs struct {
-	Data  []Lang `json:"data"`
-} // @name Langs
+	Data []Lang `json:"data"`
+} //	@name	Langs
