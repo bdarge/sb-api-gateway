@@ -28,3 +28,5 @@ out
 
 bin
 .DS_Store
+
+cmd/docs/**
