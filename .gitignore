@@ -29,4 +29,4 @@ out
 bin
 .DS_Store
 
-cmd/docs/**
+cmd/docs
