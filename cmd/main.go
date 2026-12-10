@@ -7,7 +7,6 @@ import (
 	"net/http"
 	"os"
 
-	_ "github.com/bdarge/api-gateway/cmd/docs"
 	"github.com/bdarge/api-gateway/pkg/auth"
 	"github.com/bdarge/api-gateway/pkg/config"
 	"github.com/bdarge/api-gateway/pkg/currency"
