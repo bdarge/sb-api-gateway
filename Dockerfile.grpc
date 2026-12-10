@@ -24,9 +24,8 @@ WORKDIR /tmp/app
 
 COPY . .
 
-RUN swag init --parseDependencyLevel 3  --parseInternal -g main.go -d cmd -o cmd/docs
-
-RUN ls -al
+RUN mkdir -p cmd/docs && \
+    swag init --parseDependencyLevel 3  --parseInternal -g main.go -d cmd -o cmd/docs
 
 RUN make proto && go mod download && go mod tidy
 
